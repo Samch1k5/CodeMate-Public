@@ -5,13 +5,11 @@ from Data.states import Mentor
 
 from Utils.other import insert_back_button
 from Utils.gemini import Gemini
-from Utils.translator import EasyGoogleTranslateAsync
 from Utils.database_manager import DatabaseManager
 
 from loguru import logger
 
 router = Router()
-translator = EasyGoogleTranslateAsync()
 
 
 @router.callback_query(F.data == 'codemate_mentor')
@@ -48,7 +46,6 @@ async def advise_something(message: types.Message, state: FSMContext):
     logger.debug(f"Sending {message.from_user.id} problem to gemini")
     await message.answer("Я думаю...")
     answer = await Gemini().teach(problem=message.text)
-    answer = await translator.translate(text_to_translate=answer, target_language="ru")
     await message.answer(f"Итак, я подумал, вот мои советы:\n\n{answer}",
                          reply_markup=kb.as_markup(resize_keyboard=True), parse_mode="Markdown")
     await state.clear()

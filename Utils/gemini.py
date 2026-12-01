@@ -72,4 +72,4 @@ class Gemini:
                   "inform him what he should do in this situation to improve his skills, "
                   f"so, here's the problem:\n\n{problem}")
         logger.debug("Requesting gemini teachingi")
-        return await self.ask(prompt=prompt, system_prompt=CLAUDE_STANDARD_SYSTEM_PROMPT, language="en")
+        return await self.ask(prompt=prompt, system_prompt=CLAUDE_STANDARD_SYSTEM_PROMPT, language="ru")
